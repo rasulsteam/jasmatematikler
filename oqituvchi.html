@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="kaa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CHSB-2 · muǵallim paneli</title>
+<link rel="stylesheet" href="style.css">
+<style>
+#app{max-width:1200px}
+.mx td{min-width:44px;font-size:.85em}
+.mx td.nm{position:sticky;left:0;background:#fff;z-index:1}
+.mx th.v{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.78em;max-height:180px;white-space:nowrap}
+.err{font-size:.85em;border-bottom:1px dashed #ccc;padding:3px 0}
+.kodlar td{font-family:Consolas,monospace;font-size:1.1em}
+@media print{.np{display:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="app.js"></script>
+<script src="modullar/dizim.js"></script>
+<script>
+(function(){
+const SB_URL='https://uhxrtxtdrnwcwiljbapu.supabase.co',SB_KEY='sb_publishable_b1HLSo67NBSedfo1RV5G0Q_kRtnswC0';
+const {el}=CHSB;const LIST=CHSB._test.LIST;
+// app.js óz ekranın salıp qoymawı ushın
+window.addEventListener('DOMContentLoaded',()=>{setTimeout(start,0)},{once:true});
+async function rpc(fn,a){const r=await fetch(`${SB_URL}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(a)});if(!r.ok)throw new Error(await r.text());return r.json()}
+const A=()=>document.getElementById('app');
+function start(){
+  window.onhashchange=null;
+  const pw=sessionStorage.getItem('chsb_pw');
+  if(!pw)return login();
+  load(pw,sessionStorage.getItem('chsb_sinf')||'6');
+}
+function login(msg){
+  const p=el('input',{class:'ans',type:'password',placeholder:'parol',style:'width:12em'});
+  const go=()=>{sessionStorage.setItem('chsb_pw',p.value);load(p.value,'6')};
+  p.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+  A().innerHTML='';A().append(el('div',{class:'card'},el('h1',{},'Muǵallim paneli'),msg?el('p',{style:'color:var(--coral)'},msg):null,el('div',{class:'row'},p,el('button',{class:'btn main',onclick:go},'Kiriw'))));
+  p.focus();
+}
+async function load(pw,sinf){
+  sessionStorage.setItem('chsb_sinf',sinf);
+  A().innerHTML='<div class="card">Júklenbekte…</div>';
+  let d;try{d=await rpc('chsb_panel',{p_parol:pw,p_sinf:sinf})}catch(e){sessionStorage.removeItem('chsb_pw');return login(/parol/.test(e.message)?'Parol qáte':'Server menen baylanıs joq: '+e.message.slice(0,120))}
+  const mods=LIST[sinf];const ois=d.oquvchilar||[];
+  const H={},S={};
+  for(const h of d.holat)H[h.oquvchi_id+'|'+h.modul]=h;
+  for(const s of d.stat){const k=s.oquvchi_id+'|'+s.modul;(S[k]=S[k]||{})[s.tur]=s}
+  const cell=(o,m)=>{
+    const h=H[o.id+'|'+m.id],s=S[o.id+'|'+m.id]||{};
+    const dg=s.diag?`${s.diag.t}/${s.diag.j}`:'';
+    const ms=s.mashq?Math.round(100*s.mashq.t/s.mashq.j)+'%':'';
+    let cls='c0',t='';
+    if(h&&h.ozlashtirdi){cls='c5';t='✅'}else if(h&&h.qadam){cls='c3';t=h.qadam+'/7'}else if(s.diag&&s.diag.t<s.diag.j){cls='c1';t='diag ✗'}else if(s.diag){t='diag ✓'}
+    return el('td',{class:cls,title:`${m.nom}\ndiagnostika: ${dg||'—'}\nshınıǵıw: ${ms||'—'}`},t,ms?el('div',{class:'small mut'},ms):null);
+  };
+  const last=o=>{let mx=null;for(const s of d.stat)if(s.oquvchi_id===o.id&&(!mx||s.oxirgi>mx))mx=s.oxirgi;return mx?new Date(mx).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'—'};
+  const tbl=el('table',{class:'t mx'},
+    el('tr',{},el('th',{},'Oqıwshı'),el('th',{},'Aqırǵı'),...mods.map(m=>el('th',{class:'v',title:m.nom},m.nom))),
+    ...ois.map(o=>el('tr',{},el('td',{class:'nm'},o.ism),el('td',{class:'small'},last(o)),...mods.map(m=>cell(o,m)))),
+    el('tr',{},el('td',{class:'nm'},'Klass boyınsha'),el('td',{}),...mods.map(m=>{const n=ois.filter(o=>{const h=H[o.id+'|'+m.id];return h&&h.ozlashtirdi}).length;return el('td',{class:n===ois.length&&n?'c5':n?'c3':'c0'},`${n}/${ois.length}`)})));
+  // qáteler modul boyınsha
+  const byMod={};for(const x of d.xatolar){(byMod[x.modul]=byMod[x.modul]||[]).push(x)}
+  const ism=id=>(ois.find(o=>o.id===id)||{}).ism||id;
+  const errs=el('div',{},...mods.filter(m=>byMod[m.id]).map(m=>el('details',{},el('summary',{},`${m.nom} — ${byMod[m.id].length} qáte`),...byMod[m.id].slice(0,40).map(x=>el('div',{class:'err'},`${ism(x.oquvchi_id)} · ${x.tur} · ${x.savol} → «${x.javob}»`)))));
+  const kod=el('details',{class:'np'},el('summary',{},'Oqıwshı kodları (basıp shıǵarıw ushın)'),el('table',{class:'t kodlar'},...ois.map(o=>el('tr',{},el('td',{class:'nm'},o.ism),el('td',{},o.kod)))));
+  A().innerHTML='';
+  A().append(el('div',{class:'top np'},el('span',{class:'logo'},'Muǵallim paneli'),el('span',{class:'sp'}),
+      ...['6','7'].map(s=>el('button',{class:'btn '+(s===sinf?'y':''),onclick:()=>load(pw,s)},s+'-klass')),
+      el('button',{class:'btn',onclick:()=>load(pw,sinf)},'⟳ Jańalaw'),
+      el('button',{class:'btn ghost',onclick:()=>{sessionStorage.removeItem('chsb_pw');login()}},'Shıǵıw')),
+    el('div',{class:'card'},el('h2',{},`${sinf}-klass: temalar kartası`),
+      el('div',{class:'legend'},el('span',{},'✅ ózlestirdi'),el('span',{},'3/7 — qaysı qádemde'),el('span',{},'diag ✗ — diagnostikada qáte, baslamaǵan'),el('span',{},'% — shınıǵıwda birinshi urınıwda durıs')),
+      el('div',{style:'overflow-x:auto;margin-top:8px'},tbl)),
+    el('div',{class:'card'},el('h2',{},'Qáteler (aqırǵı 300)'),errs),
+    el('div',{class:'card'},kod));
+}
+})();
+</script>
+</body>
+</html>
