@@ -34,7 +34,8 @@ function fmtMath(s){
     if(c==='*'){out+='·';i++;continue}
     if(c==='-'){out+='−';i++;continue}
     if(c==='.'&&/\d/.test(s[i-1]||'')&&/\d/.test(s[i+1]||'')){out+=',';i++;continue}
-    if(/[a-zA-Z]/.test(c)&&!/[a-zA-Z]/.test(s[i-1]||'')&&!/[a-zA-Z]/.test(s[i+1]||'')){out+=`<i>${c}</i>`;i++;continue}
+    if(/[a-zA-Z]/.test(c)&&!/[a-zA-Z]/.test(s[i-1]||'')){let j=i;while(/[a-zA-Z]/.test(s[j]||''))j++;
+      const w=s.slice(i,j);if(w.length<=3&&/^[a-z]+$/.test(w)||w.length===1){out+=[...w].map(ch=>`<i>${ch}</i>`).join('');i=j;continue}}
     if(c==='<'){const j=s.indexOf('>',i);out+=s.slice(i,j+1);i=j+1;continue}
     out+=c;i++;
   }
