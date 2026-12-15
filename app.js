@@ -1,8 +1,8 @@
 /* CHSB tayarlıq — tiykarǵı dvigatel. Modullar modullar/*.js da CHSB.modul({...}) arqalı dizimge alınadı. */
 (function(){
 'use strict';
-const SB_URL='https://uhxrtxtdrnwcwiljbapu.supabase.co';
-const SB_KEY='sb_publishable_b1HLSo67NBSedfo1RV5G0Q_kRtnswC0';
+const SB_URL='https://vcotwcnhxytbdleduumo.supabase.co';
+const SB_KEY='sb_publishable_O5ym1WuxjgdlovSf4dUSDw_mvKwm5lP';
 const TEST_KOD='0000';
 const STEPS=['Tez tekseriw','Túsindiriw','Sheshilgen mısal','Qáteni tap','Shınıǵıw','Juwmaqlawshı tekseriw','Takırarlaw'];
 const TAKROR_KUN=2;
