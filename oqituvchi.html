@@ -70,7 +70,7 @@ async function load(pw,sinf){
   const ism=id=>(ois.find(o=>o.id===id)||{}).ism||id;
   const errs=el('div',{},...mods.filter(m=>byMod[m.id]).map(m=>el('details',{},el('summary',{},`${m.nom} — ${byMod[m.id].length} qáte`),...byMod[m.id].slice(0,40).map(x=>el('div',{class:'err'},`${ism(x.oquvchi_id)} · ${x.tur} · ${x.savol} → «${x.javob}»`)))));
   const kod=el('details',{class:'np'},el('summary',{},'Oqıwshı kodları (basıp shıǵarıw ushın)'),el('table',{class:'t kodlar'},...ois.map(o=>el('tr',{},el('td',{class:'nm'},o.ism),el('td',{class:'small'},o.guruh||''),el('td',{},o.kod),
-    el('td',{class:'np'},el('button',{class:'btn ghost small',title:'Oqıwshını óshiriw',onclick:async()=>{if(!confirm(o.ism+' — dizimnen óshirilsin be? Onıń barlıq nátiyjeleri de óshiriledi.'))return;try{await rpc('chsb_ochir',{p_parol:pw,p_id:o.id});load(pw,sinf)}catch(e){alert('Qátelik: '+e.message.slice(0,100))}}},'✕')))))));
+    el('td',{class:'np'},el('button',{class:'btn ghost small',title:'Oqıwshını óshiriw',onclick:async()=>{if(!confirm(o.ism+' — dizimnen óshirilsin be? Onıń barlıq nátiyjeleri de óshiriledi.'))return;try{await rpc('chsb_ochir',{p_parol:pw,p_id:o.id});load(pw,sinf)}catch(e){alert('Qátelik: '+e.message.slice(0,100))}}},'✕'))))));
   const grSel=el('select',{class:'btn',onchange:e=>{sessionStorage.setItem('chsb_gr_'+sinf,e.target.value);load(pw,sinf)}},el('option',{value:''},`Barlıq toparlar (${hamma.length})`),...grs.map(g=>{const op=el('option',{value:g},`${g||'—'} (${hamma.filter(o=>(o.guruh||'')===g).length})`);if(g===gsel)op.selected=true;return op}));
   A().innerHTML='';
   A().append(el('div',{class:'top np'},el('span',{class:'logo'},'Muǵallim paneli'),el('span',{class:'sp'}),
