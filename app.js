@@ -67,6 +67,11 @@ let flushing=false;
 async function flush(){
   if(flushing||!user||user.kod===TEST_KOD)return;flushing=true;
   try{
+    if(user.oflayn){const r=await rpc('chsb_kir',{p_kod:user.kod});
+      if(!r){flushing=false;LS.set('navbat',[]);LS.set('hnavbat',[]);user=null;LS.set('user',null);alertBad();return}
+      user.ism=r.ism;user.sinf=r.sinf;delete user.oflayn;
+      for(const h of r.holat||[]){const u=user.holat[h.modul];if(!u||(u.qadam||0)<h.qadam)user.holat[h.modul]={qadam:h.qadam,ozlashtirdi:h.ozlashtirdi,takror:h.takror}}
+      saveUser();if(location.hash==='#/'||location.hash==='')render()}
     let q=LS.get('navbat',[]);
     while(q.length){const part=q.slice(0,100);await rpc('chsb_yoz',{p_kod:user.kod,p_qatorlar:part});q=LS.get('navbat',[]).slice(part.length);LS.set('navbat',q)}
     const hq=LS.get('hnavbat',[]);
@@ -77,6 +82,7 @@ async function flush(){
 }
 setInterval(flush,15000);window.addEventListener('online',flush);
 function saveUser(){LS.set('user',user)}
+function alertBad(){render();const a=$('#app');if(a)a.prepend(el('div',{class:'card',style:'background:var(--orange-s)'},'Kod qáte eken. Muǵallimnen durıs kodtı sorap, qaytadan kiriń.'))}
 function hol(mid){return user.holat[mid]||(user.holat[mid]={qadam:0,ozlashtirdi:null,takror:null})}
 function setStep(mid,q,{oz=false,tak=false}={}){
   const h=hol(mid);h.qadam=Math.max(h.qadam,q);
@@ -163,7 +169,10 @@ function loginScreen(){
       for(const h of r.holat||[])user.holat[h.modul]={qadam:h.qadam,ozlashtirdi:h.ozlashtirdi,takror:h.takror};
       for(const d of r.diag||[]){const x=user.diag[d.modul]||(user.diag[d.modul]=[0,0]);x[1]++;if(d.togri)x[0]++}
       saveUser();render();
-    }catch(e){setNet(false);msg.className='fb show no';msg.textContent='Server menen baylanıs joq. Internetti tekserip, qaytadan urınıń.'}
+    }catch(e){setNet(false);msg.className='fb show no';msg.innerHTML='';
+      msg.append('Server menen baylanıs joq. Internetti tekserip, qaytadan urınıń — yamasa házirshe serversiz baslań (nátiyjeler keyin óz-ózinen jiberiledi):',
+        el('div',{class:'row',style:'justify-content:center;margin-top:8px'},...['6','7'].map(sn=>el('button',{class:'btn y',onclick:()=>{
+          user={kod:k,ism:'Oqıwshı '+k,sinf:sn,holat:{},diag:{},oflayn:true};saveUser();render()}},sn+'-klass'))))}
   };
   inp.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
   screen(el('div',{class:'card',style:'text-align:center;padding:30px 16px'},
