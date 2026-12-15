@@ -62,7 +62,7 @@ CHSB.modul({
       <p class="k" data-k="2">$b = 1$: $7, 10, 13, 16, …$ &nbsp; $b = 2$: $14, 17, 20, …$</p>
       <p class="k" data-k="3">$12$ den baslap hámme san bar! Tólenbeytuǵınlar: $1, 2, 4, 5, 8, 11$.</p>
       <div class="k rule" data-k="3">$3 * 7 - 3 - 7 = 11$ — eń úlken «tólenbeytuǵın» summa. $11$ den úlkenleriniń hámmesi múmkin.</div>`,n:3},
-    {s:'CHSB 25',h:`<p class="big">$24 000$, $31 000$, $38 000$, $52 000$</p>
+    {s:'Úlgi másele',h:`<p class="big">$24 000$, $31 000$, $38 000$, $52 000$</p>
       <p class="k" data-k="1">$24 = 3 * 8$ ✓; $31 = 3 * 8 + 7$ ✓</p>
       <p class="k" data-k="2">$38 = 3 * 8 + 7 * 2$ ✓; $52 = 3 * 15 + 7$ ✓</p>
       <p class="k" data-k="3">Hámmesi $11$ den úlken — demek <b>barlıǵı</b> múmkin.</p>

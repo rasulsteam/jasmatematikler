@@ -61,7 +61,7 @@ CHSB.modul({
       <div class="k rule" data-k="2">Toltırıwshı → $+$, bosatıwshı → $-$.</div>`,n:2},
     {s:'Bólegi berilgen bolsa',h:`<p class="big">C: tolı hawızdıń ${'$'}{2/3}${'$'} bólegin $18$ saatta bosatadı.</p>
       <p class="k" data-k="1">${'$'}{1/3}${'$'} bólek: $18 : 2 = 9$ saat. Tolı hawız: $9 * 3 = 27$ saat.</p>
-      <p class="k" data-k="2">CHSB 24: A $12$, B $9$, C $27$ (bosatadı), D $12$ (bosatadı).</p>
+      <p class="k" data-k="2">Úlgi másele: A $12$, B $9$, C $27$ (bosatadı), D $12$ (bosatadı).</p>
       <p class="k" data-k="3">${'$'}{1/12} + {1/9} - {1/27} - {1/12} = {1/9} - {1/27} = {2/27}${'$'} → ${'$'}{27/2} = 13,5${'$'} saat.</p>
       <div class="k rule" data-k="3">Aldın hár jomraqtıń <b>tolı</b> hawızǵa ketetuǵın waqtın tabıń. ${'$'}{1/12}${'$'} hám ${'$'}{-1/12}${'$'} óz-ara qısqaradı!</div>`,n:3}
   ],

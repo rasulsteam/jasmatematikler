@@ -49,7 +49,7 @@ function gChsb(){
 
 CHSB.modul({
   id:'6-M9',sinf:'6',nom:'Ańlatpanıń mánisi',savol:[15,16],darslik:'4.2, 4.7',
-  maqsad:'Ańlatpaǵa sandı durıs qoyıwdı (teris sandı qawsırmaǵa!) hám ámeller tártibin úyrenemiz. CHSB 15-sorawı: $r$ hám $s$ ti tappay-aq — uqsas aǵzalardı jıynap, $r + s$ blogın kóriw.',
+  maqsad:'Ańlatpaǵa sandı durıs qoyıwdı (teris sandı qawsırmaǵa!) hám ámeller tártibin úyrenemiz. Úlgi másele: $r$ hám $s$ ti tappay-aq — uqsas aǵzalardı jıynap, $r + s$ blogın kóriw.',
   oldingi:['Ámeller tártibi','Uqsas aǵzalardı jıynaw (aldıńǵı modul)','Ondıq bólsheklerdi qosıw'],
   tushuntir:[
     {s:'Teris sandı qawsırmaǵa!',h:`<p class="big">$x = -3$ bolǵanda $2x^2 - 5x$ = ?</p>

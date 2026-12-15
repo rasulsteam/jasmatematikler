@@ -90,7 +90,7 @@ function gChsb(){
 
 CHSB.modul({
   id:'7-A3',sinf:'7',nom:'Shártli ańlatpanıń mánisi',savol:[6,8],darslik:'Algebra 3.1–3.5',
-  maqsad:'Shárt berilgende $x$ tı tappay-aq ańlatpanıń mánisin tabıwdı úyrenemiz: shárttegi <b>bloktı</b> ańlatpadan izlep, onı «jıynaw». CHSB 8-sorawı: $x = 81,8$, $y = 80,8$ — sanlar qolaysız, al $x - y = 1$ — ápiwayı!',
+  maqsad:'Shárt berilgende $x$ tı tappay-aq ańlatpanıń mánisin tabıwdı úyrenemiz: shárttegi <b>bloktı</b> ańlatpadan izlep, onı «jıynaw». Úlgi másele: $x = 81,8$, $y = 80,8$ — sanlar qolaysız, al $x - y = 1$ — ápiwayı!',
   oldingi:['Qısqa kóbeytiw formulaları: $(a ± b)^2$, $a^2 - b^2$, $a^3 - b^3$','Ulıwma kóbeytiwshini qawsırmanıń sırtına shıǵarıw'],
   tushuntir:[
     {s:'$x$ tı tabıwǵa urınbań — bloktı izleń!',h:`<p class="big">Eger <span class="blk b1">$x^2 + 3x$</span>$ = 5$ bolsa, <span class="blk b2">$2x^2 + 6x$</span>$ - 7 = ?$</p>

@@ -51,7 +51,7 @@ function gChsb(){
 
 CHSB.modul({
   id:'7-A1',sinf:'7',nom:'Kvadratlar ayırması menen esaplaw',savol:[1,5],darslik:'Algebra 3.2, 3.5',
-  maqsad:'Úlken sanlardı kvadratqa kótermey-aq esaplawdı úyrenemiz: $a^2 - b^2 = (a - b)(a + b)$. CHSB 1-sorawı: altı kvadrattı jupqa bólip esaplaw; 5-sorawı: $2,71^4 - 1,29^4$ — formula eki ret qollanıladı.',
+  maqsad:'Úlken sanlardı kvadratqa kótermey-aq esaplawdı úyrenemiz: $a^2 - b^2 = (a - b)(a + b)$. Úlgi máseleler: altı kvadrattı jupqa bólip esaplaw; $2,71^4 - 1,29^4$ — formula eki ret qollanıladı.',
   oldingi:['Dáreje hám onıń qásiyetleri','Qısqa kóbeytiw formulaları'],
   tushuntir:[
     {s:'Formula: $a^2 - b^2 = (a - b)(a + b)$',h:`<p class="big">$67^2 - 33^2 = ?$</p>

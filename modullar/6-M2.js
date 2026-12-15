@@ -75,7 +75,7 @@ function gChsb(){
 
 CHSB.modul({
   id:'6-M2',sinf:'6',nom:'Sannıń bólegi',savol:[2],darslik:'Sabaqlıq: bólshekler, 3.10 tekstli máseleler',
-  maqsad:'Sannıń berilgen bólegin, <b>qalǵan</b> bólegin hám keri máseleni (bólegi boyınsha pútindi) tabıwdı úyrenemiz. CHSB 2-sorawı: «buyımnıń massası 30 g, mıs $'+F(1,6)+'$ bólegi — altın neshe gramm?»',
+  maqsad:'Sannıń berilgen bólegin, <b>qalǵan</b> bólegin hám keri máseleni (bólegi boyınsha pútindi) tabıwdı úyrenemiz. Úlgi másele: «buyımnıń massası 30 g, mıs $'+F(1,6)+'$ bólegi — altın neshe gramm?»',
   oldingi:['Bólshektiń alımı hám bólimi neni bildiredi','Bóliw hám kóbeytiw kesteleri'],
   tushuntir:[
     {s:'Bólshek — bul teń bólekler',h:`<div class="bx"></div>

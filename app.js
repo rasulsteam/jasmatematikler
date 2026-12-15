@@ -147,7 +147,7 @@ const gen=g=>{const q=g();q.id=q.id||'';return q};
 const app=()=>$('#app');
 function header(){
   return el('div',{class:'top'},
-    el('span',{class:'logo'},'CHSB-2 · tayarlıq'),
+    el('span',{class:'logo'},'2-sherek · takırarlaw'),
     el('span',{class:'sp'}),
     user?el('span',{class:'who'},`${user.ism} · ${user.sinf}-klass`):null,
     el('span',{id:'net',class:'net '+(online===false?'off':'on')},online===false?'oflayn':'…'),
@@ -177,7 +177,7 @@ function loginScreen(){
   };
   inp.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
   screen(el('div',{class:'card',style:'text-align:center;padding:30px 16px'},
-    el('h1',{},'CHSB-2 ge tayarlanamız'),
+    el('h1',{},'2-sherek temaların takırarlaymız'),
     el('p',{class:'mut'},'Hár soraw qaysı temaǵa tiyisli ekenin bilip, sol temanı qádem-qádem ózlestiremiz.'),
     el('p',{},'Muǵallim bergen 4 sanlı kodıńızdı jazıń:'),
     el('div',{class:'row',style:'justify-content:center'},inp,el('button',{class:'btn main big',onclick:go},'Kiriw')),msg,
@@ -253,7 +253,7 @@ function home(){
     g.append(el('button',{class:'mod '+s.c,onclick:()=>{if(MODS[m.id])location.hash='#/m/'+m.id}},
       el('span',{class:'st'},s.i),
       el('div',{class:'t'},m.nom),
-      el('div',{class:'s'},`CHSB sorawları: ${m.savol.join(', ')}`),
+      el('div',{class:'s'},m.darslik?`Sabaqlıq: ${m.darslik}`:''),
       el('div',{class:'s'},s.t),
       s.due?el('span',{class:'due'},'⟳ takırarlaw waqtı'):null,
       MODS[m.id]?el('div',{class:'bar'},el('i',{style:`width:${h?100*h.qadam/7:0}%`})):null));
@@ -300,7 +300,7 @@ function modScreen(mid,stepArg){
   const h=hol(mid);
   const s=stepArg==null?null:+stepArg;
   const steps=el('div',{class:'steps'},...STEPS.map((t,i)=>el('span',{class:(s===i+1?'cur ':'')+(h.qadam>i?'done':''),style:'cursor:pointer',onclick:()=>{location.hash=`#/m/${mid}/${i+1}`}},`${i+1}. ${t}`)));
-  const head=el('div',{class:'card'},el('div',{class:'small mut'},`${m.sinf}-klass · CHSB sorawları: ${m.savol.join(', ')} · ${m.darslik||''}`),el('h1',{},m.nom),steps);
+  const head=el('div',{class:'card'},el('div',{class:'small mut'},`${m.sinf}-klass${m.darslik?' · Sabaqlıq: '+m.darslik:''}`),el('h1',{},m.nom),steps);
   const body=el('div');
   screen(head,body);
   const go=n=>{location.hash=`#/m/${mid}/${n}`};
@@ -483,6 +483,6 @@ function render(){
   else if(h[0]==='diag')diagScreen();
   else home();
 }
-window.addEventListener('DOMContentLoaded',()=>{window.addEventListener('hashchange',render);render();flush()});
+window.addEventListener('DOMContentLoaded',()=>{if(window.CHSB_PANEL)return;window.addEventListener('hashchange',render);render();flush()});
 CHSB._test={parseAns,same,fmtMath,MODS,LIST};
 })();

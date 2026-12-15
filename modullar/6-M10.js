@@ -37,7 +37,7 @@ function gChsb(){return R.pick([gKasr,gKasr,gLin])()}
 
 CHSB.modul({
   id:'6-M10',sinf:'6',nom:'Bir ózgeriwshini basqası arqalı ańlatıw',savol:[18],darslik:'4.8',
-  maqsad:'Eki teńlik berilgende ulıwma ózgeriwshini ($y$) birinshisinen tawıp, ekinshisine qoyıwdı úyrenemiz. CHSB 18: $p = {10 + 3y/y}$, $q = y - 5$ → $q$ dı $p$ arqalı.',
+  maqsad:'Eki teńlik berilgende ulıwma ózgeriwshini ($y$) birinshisinen tawıp, ekinshisine qoyıwdı úyrenemiz. Mısalı: $p = {10 + 3y/y}$, $q = y - 5$ → $q$ dı $p$ arqalı.',
   oldingi:['Sızıqlı teńlemeni sheshiw','Bólsheklerdi ulıwma bólimge keltiriw'],
   tushuntir:[
     {s:'Eki qádem: tap → qoy',h:`<p class="big">$p = y + 3$, $q = 2y - 1$ → $q = ?$ ($p$ arqalı)</p>

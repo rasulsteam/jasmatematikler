@@ -76,7 +76,7 @@ function gChsb(){return R.pick([gToliq,gToliq,gBol])()}
 
 CHSB.modul({
   id:'7-A4',sinf:'7',nom:'Kóbeytiwshilerge jiklew',savol:[7,12],darslik:'Algebra 2.5, 3.5',
-  maqsad:'Kópaǵzalını kóbeymege aylandırıwdı úyrenemiz: ulıwma kóbeytiwshi → formulalar → úsh aǵzalı → <b>tolıq kvadratqa shekem toltırıw</b>. CHSB 7-sorawı: $a^4 - 29a^2 + 4$ — bunı tek usı usıl sheshedi! 12-soraw: bólshekti qısqartıw ushın da jiklew kerek.',
+  maqsad:'Kópaǵzalını kóbeymege aylandırıwdı úyrenemiz: ulıwma kóbeytiwshi → formulalar → úsh aǵzalı → <b>tolıq kvadratqa shekem toltırıw</b>. Úlgi másele: $a^4 - 29a^2 + 4$ — bunı tek usı usıl sheshedi! Bólshekti qısqartıw ushın da jiklew kerek.',
   oldingi:['Qısqa kóbeytiw formulaları: $(a ± b)^2$, $a^2 - b^2$','Qawsırmanı ashıw hám uqsas aǵzalardı jıynaw'],
   tushuntir:[
     {s:'1-qádem: ulıwma kóbeytiwshi',h:`<p class="big">$6x^2 - 15x = ?$</p>
@@ -91,7 +91,7 @@ CHSB.modul({
     {s:'3-qádem: úsh aǵzalı $x^2 + bx + c$',h:`<p class="big">$x^2 + 5x + 4 = (x + ?)(x + ?)$</p>
       <p class="k" data-k="1">$(x + m)(x + n) = x^2 + (m + n)x + mn$.</p>
       <p class="k" data-k="2">Kerek: kóbeymesi $4$, qosındısı $5$ → $1$ hám $4$.</p>
-      <p class="k" data-k="3">$x^2 + 5x + 4 = (x + 1)(x + 4)$. CHSB 12: $(x^2 + 5x + 4) : (x + 1) = x + 4$.</p>
+      <p class="k" data-k="3">$x^2 + 5x + 4 = (x + 1)(x + 4)$. Mısalı: $(x^2 + 5x + 4) : (x + 1) = x + 4$.</p>
       <div class="k rule" data-k="3">Aldın <b>kóbeymesin</b> ($c$) beretuǵın jupları jazıń, sonnan qosındısı $b$ bolǵanın tańlań.</div>`,n:3},
     {s:'4-qádem: tolıq kvadratqa shekem toltırıw',h:`<p class="big">$a^4 - 29a^2 + 4 = ?$</p>
       <p class="k" data-k="1">Shetkileri kvadrat: $a^4 = (a^2)^2$, $4 = 2^2$. Tolıq kvadrat bolıwı ushın ortası $± 4a^2$ bolıwı kerek edi.</p>
