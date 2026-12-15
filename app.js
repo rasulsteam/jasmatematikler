@@ -180,8 +180,44 @@ function loginScreen(){
     el('h1',{},'CHSB-2 ge tayarlanamız'),
     el('p',{class:'mut'},'Hár soraw qaysı temaǵa tiyisli ekenin bilip, sol temanı qádem-qádem ózlestiremiz.'),
     el('p',{},'Muǵallim bergen 4 sanlı kodıńızdı jazıń:'),
-    el('div',{class:'row',style:'justify-content:center'},inp,el('button',{class:'btn main big',onclick:go},'Kiriw')),msg));
+    el('div',{class:'row',style:'justify-content:center'},inp,el('button',{class:'btn main big',onclick:go},'Kiriw')),msg,
+    el('p',{class:'mut',style:'margin-top:22px'},'Kodıńız joq pa?'),
+    el('button',{class:'btn y',onclick:regScreen},'🆕 Jańa oqıwshıman — kod alıw')));
   setTimeout(()=>inp.focus(),50);
+}
+
+function regScreen(){
+  const ism=el('input',{class:'ans',placeholder:'Familiya Atı',style:'width:100%;max-width:22em;text-align:left'});
+  let sinf='';const gr=el('input',{class:'ans',placeholder:'A',maxlength:'6',style:'width:5em'});
+  const sb=['6','7'].map(s=>el('button',{class:'btn',onclick:()=>{sinf=s;sb.forEach(b=>b.classList.toggle('y',b.textContent===s+'-klass'))}},s+'-klass'));
+  const msg=el('div',{class:'fb'});
+  const bad=t=>{msg.className='fb show no';msg.textContent=t};
+  const go=async()=>{
+    const i=ism.value.trim().replace(/\s+/g,' ');
+    if(!sinf)return bad('Klasıńızdı tańlań (6 yamasa 7).');
+    if(i.length<5||!i.includes(' '))return bad('Familiyańız hám atıńızdı tolıq jazıń, mısalı: Ernazarov Aziz');
+    if(!gr.value.trim())return bad('Klass háripin jazıń (mısalı A yamasa B).');
+    msg.className='fb show hint';msg.textContent='Dizimge alınbaqta…';
+    try{const r=await rpc('chsb_royxat',{p_ism:i,p_sinf:sinf,p_guruh:gr.value});setNet(true);
+      user={kod:r.kod,ism:r.ism,sinf:r.sinf,holat:{},diag:{}};saveUser();
+      screen(el('div',{class:'card',style:'text-align:center;padding:30px 16px'},
+        el('h1',{},'✅ Dizimge alındıńız!'),el('p',{},`${r.ism} · ${r.guruh}`),
+        el('p',{},'Seniń kodıń:'),el('div',{style:'font-size:56px;font-weight:900;letter-spacing:8px;margin:6px 0 10px'},r.kod),
+        el('p',{class:'fb show hint'},'📝 Bul kodtı dápterińe jazıp al! Basqa telefonnan yamasa qaytadan kirgende kerek boladı.'),
+        el('button',{class:'btn main big',onclick:()=>{location.hash='#/';render()}},'Baslaw →')));
+    }catch(e){const t=String(e.message||e);
+      if(/ism bar/.test(t))bad('Bul atı-familiya menen oqıwshı burın dizimge alınǵan. Kodıńızdı umıtsańız, muǵallimnen sorań.');
+      else if(/ism notogri/.test(t))bad('Familiya hám attı tolıq jazıń.');
+      else if(/kop sorov|toldi/.test(t))bad('Házir múmkin emes, birazdan soń qaytadan urınıń.');
+      else{setNet(false);bad('Server menen baylanıs joq. Internetti tekserip, qaytadan urınıń.')}}
+  };
+  screen(el('div',{class:'card',style:'padding:24px 16px'},
+    el('h1',{},'Jańa oqıwshı'),
+    el('p',{},'1) Familiyańız hám atıńız:'),ism,
+    el('p',{},'2) Klasıńız:'),el('div',{class:'row'},...sb),
+    el('p',{},'3) Klass háripi (A, B, …):'),gr,
+    el('div',{class:'row',style:'margin-top:16px'},el('button',{class:'btn main big',onclick:go},'Kod alıw'),el('button',{class:'btn ghost',onclick:loginScreen},'← Artqa')),msg));
+  setTimeout(()=>ism.focus(),50);
 }
 
 function modStatus(m){
