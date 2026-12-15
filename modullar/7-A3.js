@@ -85,7 +85,7 @@ function gChsb(){
   const a=base.javob;let o=[a,a+2,a-2,R.pick([a+1,a-1,-a||5,a*2||7])].filter((v,i,s)=>s.indexOf(v)===i);
   while(o.length<4)o.push(a+o.length*3);
   o=R.shuffle(o.slice(0,4));
-  return Object.assign({},base,{id:'chsb '+base.id,tur:'tanla',variantlar:o.map(v=>'$'+num(v)+'$'),javob:o.indexOf(a),check:base.check?()=>a:null});
+  return Object.assign({},base,{id:'chsb '+base.id,tur:'tanla',variantlar:o.map(v=>'$'+num(v)+'$'),javob:o.indexOf(a),check:base.check?()=>{const v=base.check();return o.findIndex(x=>Math.abs(x-v)<1e-6*Math.max(1,Math.abs(v)))}:null});
 }
 
 CHSB.modul({
