@@ -125,9 +125,36 @@ function chizma(o){
     g+=`<circle cx="${n1(Q[k][0])}" cy="${n1(Q[k][1])}" r="3" fill="#1d2140"/>`;top+=tx(Q[k][0]+d[0]*15,Q[k][1]+d[1]*15,k,null,16)}
   return g+top+'</svg>';
 }
+/* ---------- animaciyalar ----------
+ jil(box,[[id,matematika,klass],...]) — aǵzalar jańa ornına jıljıp baradı (id birdey bolsa). Klasslar: tx (x lı), tn (san), tq (qızıl), tk (jasıl), ts (sızılǵan) */
+const tinish=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+function jil(box,toks){
+  const eski={};box.querySelectorAll('[data-t]').forEach(e=>{eski[e.dataset.t]=[e.getBoundingClientRect(),e.dataset.m]});
+  box.classList.add('jil');box.innerHTML='';
+  const els=toks.map(([id,m,c])=>{const e=el('span',{class:'tok '+(c||''),'data-t':id,'data-m':m,html:fmt('$'+m+'$')});box.append(e);return e});
+  if(tinish())return;
+  els.forEach(e=>{const o=eski[e.dataset.t];if(!e.animate)return;
+    if(!o){e.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}],{duration:450,delay:350,fill:'backwards',easing:'ease-out'});return}
+    const n=e.getBoundingClientRect(),dx=o[0].left-n.left,dy=o[0].top-n.top;
+    if(Math.abs(dx)+Math.abs(dy)>2)e.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:`translate(${dx/2}px,${dy/2-(Math.abs(dx)>60?34:0)}px)`},{transform:'none'}],{duration:850,easing:'ease-in-out'});
+    if(o[1]!==e.dataset.m)e.animate([{background:'#ffd23f'},{background:'#ffd23f',offset:.7},{background:'transparent'}],{duration:1500})});
+}
+/* tárezi: T=tarezi(box,{l:[x sanı,1 sanı],r:[..]}) ; T.qoy({l:[..],r:[..],t:-1|0|1}) — jaǵdaydı ózgertedi (t>0 — oń jaq awır) */
+function tarezi(box,m){
+  const item=(x,y,t,k)=>t==='x'?`<g class="tz ${k}"><rect x="${x-17}" y="${y-34}" width="34" height="34" rx="7" fill="#2f6bff" stroke="#1d2140" stroke-width="2.5"/><text x="${x}" y="${y-10}" text-anchor="middle" font-size="21" fill="#fff" font-style="italic">x</text></g>`
+    :`<g class="tz ${k}"><circle cx="${x}" cy="${y-13}" r="12" fill="#ffd23f" stroke="#1d2140" stroke-width="2.5"/><text x="${x}" y="${y-7}" text-anchor="middle" font-size="16" fill="#1d2140">1</text></g>`;
+  const yuk=(cx,[nx,nu],s)=>{let g='';const wx=nx*38,cols=nu>6?4:Math.min(nu,3),wu=cols*27,x0=cx-(wx+wu)/2;
+    for(let i=0;i<nx;i++)g+=item(x0+19+i*38,178,'x',`${s}x${i}`);
+    for(let i=0;i<nu;i++)g+=item(x0+wx+14+(i%cols)*27,178-Math.floor(i/cols)*26,'1',`${s}u${i}`);return g};
+  const lagan=(cx,s)=>`<g class="tp" data-s="${s}"><path d="M${cx} 70 L${cx-70} 180 M${cx} 70 L${cx+70} 180" stroke="#1d2140" stroke-width="2" fill="none"/>${yuk(cx,m[s],s)}<path d="M${cx-84} 180 H${cx+84} Q${cx} 212 ${cx-84} 180z" fill="#ff8a1f" stroke="#1d2140" stroke-width="3"/></g>`;
+  box.innerHTML=`<svg class="svg" viewBox="0 0 480 250" style="max-width:460px;margin:0 auto"><path d="M240 62 V232 M180 236 H300" stroke="#1d2140" stroke-width="8" stroke-linecap="round"/><g class="ty"><path d="M110 70 H370" stroke="#1d2140" stroke-width="8" stroke-linecap="round"/></g><circle cx="240" cy="68" r="10" fill="#ff8a1f" stroke="#1d2140" stroke-width="3"/>${lagan(110,'l')}${lagan(370,'r')}</svg>`;
+  return{qoy(o){const t=o.t||0;box.querySelector('.ty').style.transform=`rotate(${t*7}deg)`;
+    box.querySelector('[data-s=l]').style.transform=`translateY(${-t*16}px)`;box.querySelector('[data-s=r]').style.transform=`translateY(${t*16}px)`;
+    for(const s of['l','r']){for(let i=0;i<m[s][0];i++)box.querySelector('.'+s+'x'+i).classList.toggle('ket',i>=o[s][0]);for(let i=0;i<m[s][1];i++)box.querySelector('.'+s+'u'+i).classList.toggle('ket',i>=o[s][1])}}};
+}
 /* PVQ múyeshiniń graduslıq ólshemi koordinatalar boyınsha (tekseriw ushın) */
 const burchak=(p,v,q)=>{const a=Math.atan2(p[1]-v[1],p[0]-v[0]),b=Math.atan2(q[1]-v[1],q[0]-v[0]);let d=Math.abs(a-b)*180/Math.PI;return d>180?360-d:d};
-const CHSB={R,fmt,num,gcd,el,chizma,burchak,modul(m){MODS[m.id]=m},dizim(sinf,arr){LIST[sinf]=arr}};
+const CHSB={R,fmt,num,gcd,el,chizma,burchak,jil,tarezi,modul(m){MODS[m.id]=m},dizim(sinf,arr){LIST[sinf]=arr}};
 window.CHSB=CHSB;
 
 /* ---------- soraw vidjeti ----------
