@@ -62,10 +62,13 @@ async function load(pw,sinf){
     return el('td',{class:cls,title:`${m.nom}\ndiagnostika: ${dg||'—'}\nshınıǵıw: ${ms||'—'}`},t,ms?el('div',{class:'small mut'},ms):null);
   };
   const last=o=>{let mx=null;for(const s of d.stat)if(s.oquvchi_id===o.id&&(!mx||s.oxirgi>mx))mx=s.oxirgi;return mx?new Date(mx).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'—'};
+  const sinaw=o=>{let t=0,j=0;for(const m of mods){const s=(S[o.id+'|'+m.id]||{}).sinaw;if(s){t+=+s.t;j+=+s.j}}
+    const N=mods.reduce((a,m)=>a+m.savol.length,0),p=j?Math.round(100*t/j):0;
+    return el('td',{class:!j?'c0':p>=80?'c5':p>=50?'c3':'c1',title:`durıs: ${t} / ${j}`},j?p+'%':'',j?el('div',{class:'small mut'},Math.round(j/N)+' ret'):null)};
   const tbl=el('table',{class:'t mx'},
-    el('tr',{},el('th',{},'Oqıwshı'),el('th',{},'Aqırǵı'),...mods.map(m=>el('th',{class:'v',title:m.nom},m.nom))),
-    ...ois.map(o=>el('tr',{},el('td',{class:'nm'},o.ism),el('td',{class:'small'},last(o)),...mods.map(m=>cell(o,m)))),
-    el('tr',{},el('td',{class:'nm'},'Klass boyınsha'),el('td',{}),...mods.map(m=>{const n=ois.filter(o=>{const h=H[o.id+'|'+m.id];return h&&h.ozlashtirdi}).length;return el('td',{class:n===ois.length&&n?'c5':n?'c3':'c0'},`${n}/${ois.length}`)})));
+    el('tr',{},el('th',{},'Oqıwshı'),el('th',{},'Aqırǵı'),el('th',{class:'v',title:'Barlıq urınıwlar boyınsha ortasha'},'Aralas sınaw'),...mods.map(m=>el('th',{class:'v',title:m.nom},m.nom))),
+    ...ois.map(o=>el('tr',{},el('td',{class:'nm'},o.ism),el('td',{class:'small'},last(o)),sinaw(o),...mods.map(m=>cell(o,m)))),
+    el('tr',{},el('td',{class:'nm'},'Klass boyınsha'),el('td',{}),el('td',{}),...mods.map(m=>{const n=ois.filter(o=>{const h=H[o.id+'|'+m.id];return h&&h.ozlashtirdi}).length;return el('td',{class:n===ois.length&&n?'c5':n?'c3':'c0'},`${n}/${ois.length}`)})));
   // qáteler modul boyınsha
   const byMod={};for(const x of d.xatolar){(byMod[x.modul]=byMod[x.modul]||[]).push(x)}
   const ism=id=>(ois.find(o=>o.id===id)||{}).ism||id;

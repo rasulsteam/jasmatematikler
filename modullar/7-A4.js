@@ -66,7 +66,7 @@ function gToliq(){
 function gBol(){
   let m,n;do{m=R.int(1,7);n=R.int(1,9)}while(m===n);
   const b=m+n,c=m*n,orig=x=>x+n,P=ex([[1,'x^2'],[b,'x'],[c,'']]),T=R.pick([['dápter','dápterdiń'],['ruchka','ruchkanıń'],['qálem','qálemniń']]);
-  return tanla({id:`bol ${P}/${m}`,q:`Dúkánda $x + ${m}$ dana ${T[0]} satıldı hám $${P}$ swm pul tústi. Bir ${T[1]} bahası qansha?`,
+  return tanla({id:`bol ${P}/${m}`,q:`Dúkánda $x + ${m}$ dana ${T[0]} satıldı hám $${P}$ som pul tústi. Bir ${T[1]} bahası qansha?`,
     yordam:[`Baha = pul : muǵdar. Alımdı kóbeytiwshilerge jikleń: biri $x + ${m}$ bolıwı kerek.`,`$${P} = (x + ${m})(x + ?)$: $${m} * ? = ${c}$`],
     yechim:[`$${P} = (x + ${m})(x + ${n})$`,`$(x + ${m})(x + ${n}) : (x + ${m}) = x + ${n}$`]},
     orig,[`x + ${n}`,orig],

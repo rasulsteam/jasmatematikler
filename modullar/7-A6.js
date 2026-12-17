@@ -36,17 +36,28 @@ function gOqi(){
     yordam:[`Eki belgilengen noqattan $k$ nı tabıń: $k = {${f(xb)} - ${f(xa)}/${xb} - ${xa}}$.`,`$f(${x0}) = f(${xa}) + k * (${x0} - ${xa})$`],
     yechim:[`$k = ${k}$`,`$f(${x0}) = ${f(xa)} + ${k} * (${x0 - xa}) = ${f(x0)}$`],check(){const kk=(f(xb)-f(xa))/(xb-xa);return f(xa)+kk*(x0-xa)}};
 }
+/* 10-soraw sızılması: f — y kósherindegi c dan ósedi, g — x kósherindegi t1 den ósedi, g(t2) = c */
+function ekiGrafik(u,hi=0){
+  const{c,k,t1,t2}=u,f=x=>c+k*x,g=x=>c/(t2-t1)*(x-t1),X=t2*1.3,Y=Math.max(f(X),g(X))*1.1,W=320,H=240,L=40,B=30,sx=v=>L+v/X*(W-L-16),sy=v=>H-B-v/Y*(H-B-18);
+  const ln=(x1,y1,x2,y2,q)=>`<line x1="${sx(x1)}" y1="${sy(y1)}" x2="${sx(x2)}" y2="${sy(y2)}" ${q}/>`,D='stroke="#8a8ea8" stroke-width="1.5" stroke-dasharray="4 4"',O='stroke="#1a1a2e" stroke-width="2"';
+  const tx=(x,y,t,q='')=>`<text x="${x}" y="${y}" font-size="13" font-weight="700" ${q}>${t}</text>`,dt=(x,y,cl)=>`<circle cx="${sx(x)}" cy="${sy(y)}" r="4" fill="${cl}"/>`,BL='#2d6cdf',QZ='#e0533d';
+  return`<svg viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%;display:block;margin:8px auto;background:#fff;border:2px solid #1a1a2e;border-radius:10px">`
+    +ln(0,0,X,0,O)+ln(0,0,0,Y,O)+ln(0,f(t1),t1,f(t1),D)+ln(t1,0,t1,f(t1),D)+ln(0,f(t2),t2,f(t2),D)+ln(t2,0,t2,f(t2),D)+ln(0,c,t2,c,D)
+    +ln(0,c,X,f(X),`stroke="${BL}" stroke-width="3"`)+ln(t1,0,X,g(X),`stroke="${QZ}" stroke-width="3"`)
+    +dt(0,c,BL)+dt(t1,f(t1),BL)+dt(t2,f(t2),BL)+dt(t1,0,QZ)+dt(t2,c,QZ)
+    +tx(L-6,sy(c)+5,c,'text-anchor="end"')+tx(L-6,sy(f(t1))+5,hi>1?f(t1):'a','text-anchor="end" font-style="italic"')+tx(L-6,sy(f(t2))+5,hi>1?f(t2):'b','text-anchor="end" font-style="italic"')
+    +tx(sx(t1),H-B+17,t1,'text-anchor="middle"')+tx(sx(t2),H-B+17,t2,'text-anchor="middle"')+tx(L-6,H-B+17,'0','text-anchor="end"')
+    +tx(sx(X)-4,sy(f(X))-8,'f',`text-anchor="end" font-style="italic" fill="${BL}"`)+tx(sx(X)+4,sy(g(X))+20,'g',`text-anchor="end" font-style="italic" fill="${QZ}"`)
+    +tx(W-6,H-4,'x (saat)','text-anchor="end"')+tx(6,13,'V (m³)')+'</svg>';
+}
 function gTeng(){
-  let p,A,X0,t1,t2,b,a;
-  do{p=R.pick([5,10,20]);a=R.pick([0,10,20,40]);t1=R.int(3,8);X0=R.pick([15,20,25,30]);t2=R.int(t1+1,X0-3);
-    const v=a+p*t1;b=v*X0/(X0-t2)}while(!Number.isInteger(b)||b>300);
-  const f=x=>a+p*x,g=x=>b*(1-x/X0),Ym=Math.ceil(Math.max(b,f(X0))/50)*50;
-  const svg=graph({X:X0,Y:Ym,dx:5,dy:50,lines:[{f,x0:0,x1:Math.min(X0,(Ym-a)/p),color:'#2d6cdf',name:'f'},{f:g,x0:0,x1:X0,color:'#e0533d',name:'g'}],
-    pts:[[0,a,'a'],[0,b,'b'],[5,f(5),`(5; ${f(5)})`],[10,f(10),`(10; ${f(10)})`],[X0,0,`${X0}`]],xl:'x (saat)',yl:'V (m³)'});
-  return{id:`teng ${p},${a},${t1},${X0},${t2}`,tur:'son',q:`Grafikte Anvardıń ($f$) hám Bekzattıń ($g$) suw saqlaǵıshlarındaǵı suw kólemi berilgen ($x$ — waqıt, saat). Eger $f(${t1}) = g(${t2})$ bolsa, $a + b$ qosındısın tabıń.${svg}`,javob:a+b,
-    yordam:[`$f$: $(5; ${f(5)})$ hám $(10; ${f(10)})$ → saatına $${p}$ m³ artadı, $a = f(0) = ${f(5)} - 5 * ${p}$.`,`$f(${t1}) = ${a} + ${p} * ${t1} = ${f(t1)}$. $g$ sızıǵı $(${t2}; ${f(t1)})$ hám $(${X0}; 0)$ arqalı ótedi.`],
-    yechim:[`$a = ${a}$, $f(${t1}) = ${f(t1)}$`,`$g$: $${X0} - ${t2} = ${X0-t2}$ saatta $${f(t1)}$ m³ azayadı → saatına $${num(r2(f(t1)/(X0-t2)))}$`,`$b = g(0) = ${num(r2(f(t1)/(X0-t2)))} * ${X0} = ${b}$`,`$a + b = ${a+b}$`],
-    check(){const aa=f(5)-5*(f(10)-f(5))/5,v=aa+p*t1,kg=-v/(X0-t2);return aa+(0-X0)*kg}};
+  let c,k,t1,t2,p,q,s;
+  do{c=R.int(2,8)*10;t1=R.int(1,4);t2=t1+R.pick([1,2,4,5]);s=c/(t2-t1);q=t2+R.int(2,9);p=R.int(2,10);k=(s*(q-t1)-c)/p}while(!Number.isInteger(s)||!Number.isInteger(k)||k<5||k>30||p===t1||p===t2||k>=s*1.6||c+k*t2>250||k*(t2-t1)<(c+k*t2)*.13||k*t1<(c+k*t2)*.13);
+  const a=c+k*t1,b=c+k*t2,G=s*(q-t1);
+  return{id:`teng c${c} k${k} t${t1},${t2} f(${p})=g(${q})`,tur:'son',q:`Grafikte Anvardıń ($f$) hám Bekzattıń ($g$) suw saqlaǵıshlarındaǵı suw kóleminiń (m³) waqıtqa ($x$, saat) baylanıslı ózgerisi berilgen. Eger $f(${p}) = g(${q})$ bolsa, $a + b$ qosındısın tabıń.${ekiGrafik({c,k,t1,t2})}`,javob:a+b,
+    yordam:[`$g$ den baslań: $(${t1}; 0)$ hám $(${t2}; ${c})$ → saatına $${c} : ${t2-t1} = ${s}$ m³. $g(${q}) = ${s} * (${q} - ${t1}) = ${G}$.`,`$f(${p}) = ${G}$, $f(0) = ${c}$ → $f$ saatına $(${G} - ${c}) : ${p} = ${k}$ m³ artadı. $a = f(${t1})$, $b = f(${t2})$.`],
+    yechim:[`$g$: saatına $${c} : ${t2-t1} = ${s}$ m³, $g(${q}) = ${s} * ${q-t1} = ${G}$`,`$f(${p}) = ${G}$ → $f$ saatına $(${G} - ${c}) : ${p} = ${k}$ m³`,`$a = f(${t1}) = ${c} + ${k} * ${t1} = ${a}$, $b = f(${t2}) = ${c} + ${k} * ${t2} = ${b}$`,`$a + b = ${a+b}$`],
+    check(){const g=x=>(x-t1)*c/(t2-t1),f=x=>c+(g(q)-c)/p*x;return f(t1)+f(t2)}};
 }
 function gChsb(){
   const b=R.pick([gTez,gTeng])(),a=b.javob;let o=[a,a+5,a-5,a+10].filter((v,i,s)=>v>=0&&s.indexOf(v)===i);while(o.length<4)o.push(a+o.length*7);
@@ -69,11 +80,12 @@ CHSB.modul({
       <p class="k" data-k="2">$k$ — $x$ $1$ ge artqanda $y$ neshege ózgeredi (artsa $+$, kemeyse $-$).</p>
       <p class="k" data-k="3">Grafikte belgilengen eki noqat bolsa — $k$ nı solardan tabıń, kózben shamalamań.</p>
       <div class="k rule" data-k="3">Baslanǵısh mánis = $b$, tezlik = $k$. Turmısta: «baslanǵısh suw» hám «saatına ózgeris».</div>`,n:3},
-    {s:'Eki grafik: $f(7) = g(11)$',h:`<p class="big">$f$ — artadı, $g$ — kemeyedi.</p>
-      <p class="k" data-k="1">$f$ tiń formulasın tabamız: $a = f(0)$, tezlik eki noqattan.</p>
-      <p class="k" data-k="2">$f(7)$ ni esaplaymız — bul $g(11)$ ge teń: $g$ tiń jańa noqatı bar boldı!</p>
-      <p class="k" data-k="3">$g$ tiń eki noqatı: $(11; f(7))$ hám $x$ kósherin kesiw noqatı → $g$ tiń tezligi → $b = g(0)$.</p>
-      <div class="k rule" data-k="3">«$f(7) = g(11)$» — eki grafikti baylanıstıratuǵın kópir: bir funkciyanıń mánisin ekinshisine beredi.</div>`,n:3}
+    {s:'Eki grafik: $f(7) = g(11)$',h:`<div class="bx"></div>
+      <p class="k" data-k="1">$g$ den baslaymız — onıń eki noqatı belgili: $(2; 0)$ hám $(4; 40)$. Saatına $40 : 2 = 20$ m³. $g(11) = 20 * (11 - 2) = 180$.</p>
+      <p class="k" data-k="2">$f(7) = 180$, $f(0) = 40$ → $f$ saatına $(180 - 40) : 7 = 20$ m³ artadı.</p>
+      <p class="k" data-k="3">$a = f(2) = 40 + 40 = 80$, $b = f(4) = 40 + 80 = 120$ → $a + b = 200$.</p>
+      <div class="k rule" data-k="3">«$f(7) = g(11)$» — eki grafikti baylanıstıratuǵın kópir: belgili funkciyanıń mánisin belgisizine beredi. $g$ noldan emes, $x = 2$ den baslanatuǵının umıtpań!</div>`,n:3,
+      on(k,c){c.querySelector('.bx').innerHTML=ekiGrafik({c:40,k:20,t1:2,t2:4},k>=3?2:0)}}
   ],
   misol:[
     {masala:'Báktegi benzin bir tegis azayadı: $2$ saatta $50$ l, $6$ saatta $30$ l. Neshe saatta $0$ l qaladı?',qadamlar:[

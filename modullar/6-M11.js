@@ -21,7 +21,7 @@ function gChipta(){
   const vs=[good];for(const b of R.shuffle(bads)){if(vs.length>=4)break;if(vs.some(v=>v[0]===b[0])||PT.every(([x,y])=>Math.abs(b[1](x,y)-f(x,y))<1e-9))continue;vs.push(b)}
   const o=R.shuffle(vs);
   return{id:`chipta ${a},${c},${n},${m}`,tur:'tanla',
-    q:`Bir ${ex2} biletiniń bahası $${a}x + ${c}$ swm. ${ex1[0].toUpperCase()+ex1.slice(1)} bileti ${ex2} biletinen $y$ swm qımbat. Bir adam $${n}$ ${ex2} hám $${m}$ ${ex1} biletin aldı. Jámi tólemdi tabıń.`,
+    q:`Bir ${ex2} biletiniń bahası $${a}x + ${c}$ som. ${ex1[0].toUpperCase()+ex1.slice(1)} bileti ${ex2} biletinen $y$ som qımbat. Bir adam $${n}$ ${ex2} hám $${m}$ ${ex1} biletin aldı. Jámi tólemdi tabıń.`,
     variantlar:o.map(v=>'$'+v[0]+'$'),javob:o.indexOf(good),
     yordam:[`${ex1[0].toUpperCase()+ex1.slice(1)} bileti: $${a}x + ${c} + y$ (qımbat → $+ y$).`,`Jámi: $${n}(${a}x + ${c}) + ${m}(${a}x + ${c} + y)$ — qawsırmalardı ashıń.`],
     yechim:[`$${n}(${a}x + ${c}) = ${ex([[n*a,'x'],[n*c,'']])}$`,`$${m}(${a}x + ${c} + y) = ${ex([[m*a,'x'],[m*c,''],[m,'y']])}$`,`Jámi: $${good[0]}$`],
@@ -73,15 +73,15 @@ function gChsb(){
 
 CHSB.modul({
   id:'6-M11',sinf:'6',nom:'Tekstten ańlatpa hám teńleme',savol:[11,20],darslik:'4.9, 5.3',
-  maqsad:'Másele tekstin matematika tiline «awdarıwdı» úyrenemiz: «$y$ swm qımbat» → $+ y$, «$1,5$ ese» → $* 1,5$, «yarımı» → $: 2$. Hámmesin <b>bir</b> belgisiz arqalı ańlatıp, teńleme dúzemiz.',
+  maqsad:'Másele tekstin matematika tiline «awdarıwdı» úyrenemiz: «$y$ som qımbat» → $+ y$, «$1,5$ ese» → $* 1,5$, «yarımı» → $: 2$. Hámmesin <b>bir</b> belgisiz arqalı ańlatıp, teńleme dúzemiz.',
   oldingi:['Qawsırmanı ashıw, uqsas aǵzalar','Sızıqlı teńlemeni sheshiw'],
   tushuntir:[
     {s:'Sózlik: tekst → ámel',h:`<p class="big">Tekstti «awdarıw»</p>
-      <p class="k" data-k="1">«$y$ swm qımbat» → $+ y$; &nbsp; «$5$ ke kem» → $- 5$</p>
+      <p class="k" data-k="1">«$y$ som qımbat» → $+ y$; &nbsp; «$5$ ke kem» → $- 5$</p>
       <p class="k" data-k="2">«$1,5$ ese kóp» → $* 1,5$; &nbsp; «yarımına teń» → $: 2$ yamasa $* 0,5$</p>
       <p class="k" data-k="3">«$3$ biletiniń bahası» → $3 * (…)$ — <b>pútkil</b> baha qawsırmaǵa!</p>
       <div class="k rule" data-k="3">Baha ańlatpa bolsa, onı sanǵa kóbeytkende <b>qawsırma</b> qoyıń: $3(3x + 1500)$.</div>`,n:3},
-    {s:'Bilet máselesi',h:`<p class="big">Ápiwayı bilet: $3x + 1500$. Ekspress: $y$ swm qımbat. $3$ ápiwayı + $1$ ekspress = ?</p>
+    {s:'Bilet máselesi',h:`<p class="big">Ápiwayı bilet: $3x + 1500$. Ekspress: $y$ som qımbat. $3$ ápiwayı + $1$ ekspress = ?</p>
       <p class="k" data-k="1">Ekspress bilet: <span class="blk lit">$3x + 1500 + y$</span>.</p>
       <p class="k" data-k="2">$3(3x + 1500) + (3x + 1500 + y)$</p>
       <p class="k" data-k="3">$= 9x + 4500 + 3x + 1500 + y = 12x + y + 6000$</p>
@@ -98,13 +98,13 @@ CHSB.modul({
       {t:'birge',h:'$x + 1,5x + 0,5x = 42$',q:{q:'$x$ tıń koefficientleriniń qosındısı = ?',javob:3}},
       {t:'birge',h:'$3x = 42$',q:{q:'$x = $ ?',javob:14}},
       {t:'oz',h:'Soraw uldar haqqında edi!',q:{q:'Uldar $= 1,5 * 14 = $ ?',javob:21}}]},
-    {masala:'Ruchka $a$ swm, dápter ruchkadan $200$ swm qımbat. $2$ ruchka hám $3$ dápter qansha turadı?',qadamlar:[
+    {masala:'Ruchka $a$ som, dápter ruchkadan $200$ som qımbat. $2$ ruchka hám $3$ dápter qansha turadı?',qadamlar:[
       {t:'men',h:'Dápter: $a + 200$. Jámi: $2a + 3(a + 200)$.'},
       {t:'birge',h:'Qawsırmanı ashıń.',q:{q:'$a$ nıń koefficienti = ?',javob:5}},
       {t:'oz',h:'Azat aǵza:',q:{q:'$3 * 200 = $ ?',javob:600}}]}
   ],
   xato:[
-    {masala:'Bilet $2x + 1000$, VIP bilet $y$ swm qımbat. $2$ ápiwayı + $1$ VIP = ?',qatorlar:['VIP: $2x + 1000 + y$','Jámi: $2 * 2x + 1000 + 2x + 1000 + y$','$= 6x + y + 2000$'],xatoQator:1,
+    {masala:'Bilet $2x + 1000$, VIP bilet $y$ som qımbat. $2$ ápiwayı + $1$ VIP = ?',qatorlar:['VIP: $2x + 1000 + y$','Jámi: $2 * 2x + 1000 + 2x + 1000 + y$','$= 6x + y + 2000$'],xatoQator:1,
      yordam:'$2$ bilettiń bahası — $2 * 2x + 1000$ be?',izoh:'Pútkil baha qawsırmaǵa: $2(2x + 1000) = 4x + 2000$. Juwap: $6x + y + 3000$.'},
     {masala:'Jámi $36$. Balalar hayallardan $1,5$ ese kóp, erler hayallardıń yarımı. Hayallar + balalar = ?',qatorlar:['$x + 1,5x + 0,5x = 36$','$x = 12$','Juwap: $12$'],xatoQator:2,
      yordam:'Soraw neni soradı?',izoh:'$12$ — tek hayallar. Hayallar + balalar $= 12 + 18 = 30$.'}

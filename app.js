@@ -19,6 +19,9 @@ const R={
 const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
 /* san kórinisi: 2.5 -> 2,5 ; -3 -> −3 */
 const num=x=>{if(typeof x!=='number')return String(x);let s=(Math.round(x*1e9)/1e9).toString().replace('.',',');return s.replace('-','−')};
+/* juwaptı kórsetiw: shekli onlıq bolsa — onlıq, bolmasa bólshek ({a/b}) */
+const kas=x=>{if(typeof x!=='number'||Math.abs(x*1e4-Math.round(x*1e4))<1e-6)return num(x);
+  for(let q=2;q<=9999;q++){const p=Math.round(x*q);if(Math.abs(p/q-x)<1e-10){const a=Math.abs(p),w=Math.floor(a/q);return(p<0?'-':'')+(w||'')+`{${a-w*q}/${q}}`}}return num(x)};
 /* matematikalıq jazıw: $...$ ishinde {a/b} -> bólshek, ^n -> dáreje, * -> ·, - -> − , latın háripleri kursiv */
 function fmtMath(s){
   let out='',i=0;
@@ -34,7 +37,7 @@ function fmtMath(s){
     if(c==='*'){out+='·';i++;continue}
     if(c==='-'){out+='−';i++;continue}
     if(c==='.'&&/\d/.test(s[i-1]||'')&&/\d/.test(s[i+1]||'')){out+=',';i++;continue}
-    if(/[a-zA-Z]/.test(c)&&!/[a-zA-Z]/.test(s[i-1]||'')){let j=i;while(/[a-zA-Z]/.test(s[j]||''))j++;
+    if(/[a-zA-Z]/.test(c)&&!/[a-zA-Z']/.test(s[i-1]||'')){let j=i;while(/[a-zA-Z]/.test(s[j]||''))j++;
       const w=s.slice(i,j);if(w.length<=3&&/^[a-z]+$/.test(w)||w.length===1){out+=[...w].map(ch=>`<i>${ch}</i>`).join('');i=j;continue}}
     if(c==='<'){const j=s.indexOf('>',i);if(j>i&&/[a-zA-Z/]/.test(s[i+1]||'')){out+=s.slice(i,j+1);i=j+1;continue}out+='&lt;';i++;continue}
     out+=c;i++;
@@ -96,7 +99,35 @@ function log(mid,tur,togri,q,javob){queue({modul:mid,tur,togri,savol:(q&&q.id)||
 
 /* ---------- modullar ---------- */
 const MODS={};const LIST={'6':[],'7':[]};
-const CHSB={R,fmt,num,gcd,el,modul(m){MODS[m.id]=m},dizim(sinf,arr){LIST[sinf]=arr}};
+/* ---------- geometriyalıq sızılma ----------
+ p:{A:[x,y]} ; seg:[['A','B',{t:belgi sanı,d:punktir,c:reń,l:'jazıw'}]] ; mu:[['P','V','Q','jazıw',{n:doǵa sanı,sq:tuwrı múyesh,c}]] ; fill:[[['A','B','C'],'reń']] ; nol:[jazılmaytuǵın noqatlar] ; dir:{A:[dx,dy]} */
+function chizma(o){
+  const W=o.w||300,H=o.h||220,P=30,N=Object.keys(o.p),xs=N.map(k=>o.p[k][0]),ys=N.map(k=>o.p[k][1]);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),sc=Math.min((W-2*P)/((x1-x0)||1),(H-2*P)/((y1-y0)||1));
+  const ox=(W-sc*(x1-x0))/2,oy=(H-sc*(y1-y0))/2,Q={};N.forEach(k=>Q[k]=[ox+sc*(o.p[k][0]-x0),H-oy-sc*(o.p[k][1]-y0)]);
+  const n1=v=>v.toFixed(1),un=(a,b)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[(b[0]-a[0])/d,(b[1]-a[1])/d]};
+  const cx=N.reduce((t,k)=>t+Q[k][0],0)/N.length,cy=N.reduce((t,k)=>t+Q[k][1],0)/N.length;
+  const tx=(x,y,t,c,z)=>`<text x="${n1(x)}" y="${n1(y+5)}" text-anchor="middle" font-size="${z||15}" font-weight="700" fill="${c||'#1d2140'}" style="paint-order:stroke;stroke:#fff;stroke-width:4px">${t}</text>`;
+  let g=`<svg class="geo" viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%;display:block;margin:8px auto;background:#fff;font-family:var(--fm)">`,top='';
+  for(const[f,c]of o.fill||[])g+=`<polygon points="${f.map(k=>n1(Q[k][0])+','+n1(Q[k][1])).join(' ')}" fill="${c}"/>`;
+  for(const[a,v,b,l,z={}]of o.mu||[]){const V=Q[v],u=un(V,Q[a]),w=un(V,Q[b]),c=z.c||'#7b5cff';
+    if(z.sq){const r=12;g+=`<path d="M${n1(V[0]+u[0]*r)} ${n1(V[1]+u[1]*r)} L${n1(V[0]+(u[0]+w[0])*r)} ${n1(V[1]+(u[1]+w[1])*r)} L${n1(V[0]+w[0]*r)} ${n1(V[1]+w[1]*r)}" fill="none" stroke="${c}" stroke-width="2"/>`;continue}
+    const half=Math.acos(Math.max(-1,Math.min(1,u[0]*w[0]+u[1]*w[1])))/2,r=z.r||(half<.3?34:22),sw=u[0]*w[1]-u[1]*w[0]>0?1:0;
+    for(let i=0;i<(z.n||1);i++){const q=r+4*i;g+=`<path d="M${n1(V[0]+u[0]*q)} ${n1(V[1]+u[1]*q)} A${q} ${q} 0 0 ${sw} ${n1(V[0]+w[0]*q)} ${n1(V[1]+w[1]*q)}" fill="none" stroke="${c}" stroke-width="2"/>`}
+    if(l){let m=[u[0]+w[0],u[1]+w[1]],d=Math.hypot(...m);if(d<.01){m=[-u[1],u[0]];d=1}const e=Math.min(62,Math.max(r+15,15/Math.max(.2,Math.sin(half))));top+=tx(V[0]+m[0]/d*e,V[1]+m[1]/d*e,l,c,14)}}
+  const nb={};
+  for(const[a,b,z={}]of o.seg||[]){const A=Q[a],B=Q[b],u=un(A,B),m=[(A[0]+B[0])/2,(A[1]+B[1])/2];(nb[a]=nb[a]||[]).push(u);(nb[b]=nb[b]||[]).push([-u[0],-u[1]]);
+    g+=`<line x1="${n1(A[0])}" y1="${n1(A[1])}" x2="${n1(B[0])}" y2="${n1(B[1])}" stroke="${z.c||'#1d2140'}" stroke-width="${z.w||2.5}" ${z.d?'stroke-dasharray="6 5"':''} stroke-linecap="round"/>`;
+    for(let i=0;i<(z.t||0);i++){const k=(i-(z.t-1)/2)*5,x=m[0]+u[0]*k,y=m[1]+u[1]*k;g+=`<line x1="${n1(x-u[1]*7)}" y1="${n1(y+u[0]*7)}" x2="${n1(x+u[1]*7)}" y2="${n1(y-u[0]*7)}" stroke="#e0533d" stroke-width="2.5"/>`}
+    if(z.l){let k=[-u[1],u[0]];if(k[0]*(m[0]-cx)+k[1]*(m[1]-cy)<0)k=[-k[0],-k[1]];top+=tx(m[0]+k[0]*17,m[1]+k[1]*15,z.l,'#2f6bff',14)}}
+  for(const k of N){if((o.nol||[]).includes(k))continue;let d=(o.dir||{})[k];
+    if(!d){const v=(nb[k]||[]).reduce((t,u)=>[t[0]-u[0],t[1]-u[1]],[0,0]);let l=Math.hypot(...v);d=l>.15?[v[0]/l,v[1]/l]:un([cx,cy],Q[k])}
+    g+=`<circle cx="${n1(Q[k][0])}" cy="${n1(Q[k][1])}" r="3" fill="#1d2140"/>`;top+=tx(Q[k][0]+d[0]*15,Q[k][1]+d[1]*15,k,null,16)}
+  return g+top+'</svg>';
+}
+/* PVQ múyeshiniń graduslıq ólshemi koordinatalar boyınsha (tekseriw ushın) */
+const burchak=(p,v,q)=>{const a=Math.atan2(p[1]-v[1],p[0]-v[0]),b=Math.atan2(q[1]-v[1],q[0]-v[0]);let d=Math.abs(a-b)*180/Math.PI;return d>180?360-d:d};
+const CHSB={R,fmt,num,gcd,el,chizma,burchak,modul(m){MODS[m.id]=m},dizim(sinf,arr){LIST[sinf]=arr}};
 window.CHSB=CHSB;
 
 /* ---------- soraw vidjeti ----------
@@ -112,7 +143,7 @@ function ask(box,q,opt){
     if(done)return;done=true;
     const sol=q.yechim&&q.yechim.length?'<ol class="sol">'+q.yechim.map(s=>`<li>${fmt(s)}</li>`).join('')+'</ol>':'';
     fb.className='fb show '+(ok?'ok':'no');
-    fb.innerHTML=ok?((tries?'✅ Durıs (kómek penen).':'✅ Durıs!')+(tries>0&&sol?'<details><summary>Sheshimdi kóriw</summary>'+sol+'</details>':'')):(`❌ Durıs juwap: <b>${fmt(q.tur==='tanla'?q.variantlar[q.javob]:'$'+num(q.javob)+'$')}</b>`+sol);
+    fb.innerHTML=ok?((tries?'✅ Durıs (kómek penen).':'✅ Durıs!')+(tries>0&&sol?'<details><summary>Sheshimdi kóriw</summary>'+sol+'</details>':'')):(`❌ Durıs juwap: <b>${fmt(q.tur==='tanla'?q.variantlar[q.javob]:'$'+kas(q.javob)+'$')}</b>`+sol);
     const nx=el('button',{class:'btn main',onclick:()=>{nx.disabled=true;opt.onDone(ok&&tries===0,ans)}},'Dawam etiw →');
     fb.append(el('div',{style:'margin-top:8px'},nx));setTimeout(()=>nx.focus(),50);
   };
@@ -130,7 +161,7 @@ function ask(box,q,opt){
     card.append(box2);
   }else{
     const inp=el('input',{class:'ans',inputmode:'text',autocomplete:'off',placeholder:'juwap'});
-    const go=()=>{if(done)return;const v=parseAns(inp.value);if(isNaN(v)){fb.className='fb show hint';fb.innerHTML='Sandı jazıń: mısalı <b>25</b>, <b>−3</b>, <b>2,5</b> yamasa <b>5/6</b>';return}
+    const go=()=>{if(done)return;const v=parseAns(inp.value);if(isNaN(v)){fb.className='fb show hint';fb.innerHTML='Sandı jazıń: mısalı <b>25</b>, <b>−3</b>, <b>2,5</b> <b>5/6</b> yamasa <b>2 1/3</b>';return}
       if(same(v,q.javob)){inp.style.background='var(--green-s)';finish(true,inp.value)}else{inp.classList.add('no');inp.style.background='var(--coral-s)';setTimeout(()=>inp.style.background='#fff',600);wrong(inp.value)}};
     inp.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
     card.append(el('div',{class:'row'},inp,el('button',{class:'btn main',onclick:go},'Tekseriw')));
@@ -243,6 +274,7 @@ function home(){
     el('div',{class:'small mut'},`${nOz} / ${list.length} tema ózlestirildi`),
     el('div',{class:'row',style:'margin-top:10px'},
       el('button',{class:'btn '+(diagDone?'':'y'),onclick:()=>{location.hash='#/diag'}},diagDone?'🔍 Diagnostikanı qaytalaw':'🔍 Diagnostika: qay jerim álsiz?'),
+      ready.length?el('button',{class:'btn',onclick:()=>{location.hash='#/sinaw'}},'📝 Aralas sınaw'):null,
       user.kod===TEST_KOD?el('button',{class:'btn ghost',onclick:()=>{user.sinf=user.sinf==='6'?'7':'6';LS.set('test_sinf',user.sinf);saveUser();render()}},`Sınaw: ${user.sinf==='6'?'7':'6'}-klasqa ótiw`):null));
   const due=list.filter(m=>MODS[m.id]&&modStatus(m).due);
   const g=el('div',{class:'grid'});
@@ -292,6 +324,67 @@ function diagScreen(){
     flush();
   };
   next();
+}
+
+/* ---- aralas sınaw: barlıq temalardan, juwaplar aqırında tekseriledi ---- */
+function sinawJasa(){
+  const qs=[];
+  for(const m of LIST[user.sinf]||[]){const M=MODS[m.id];if(!M)continue;
+    m.savol.forEach((n,i)=>{const g=(M._gen||{})[(m.sinaw||[])[i]]||M.diag[0],q=gen(g);
+      qs.push({n,mid:m.id,nom:m.nom,q:{id:q.id,q:q.q,tur:q.tur,javob:q.javob,variantlar:q.variantlar,yechim:q.yechim,birlik:q.birlik}})})}
+  qs.sort((a,b)=>a.n-b.n);
+  return{sinf:user.sinf,qs,ans:qs.map(()=>null),i:0,t0:Date.now()};
+}
+const sinawDurs=(x,a)=>a!=null&&a!==''&&(x.q.tur==='tanla'?a===x.q.javob:same(parseAns(a),x.q.javob));
+function sinawScreen(){
+  const key='sinaw_'+user.kod+'_'+user.sinf;let s=LS.get(key,null);
+  const save=()=>LS.set(key,s);
+  const start=()=>{s=sinawJasa();save();show()};
+  if(s&&s.t1)return natiyje();
+  if(s)return show();
+  screen(el('div',{class:'card'},el('h1',{},'📝 Aralas sınaw'),
+    el('p',{},'Barlıq temalardan aralas sorawlar. Juwaplar aqırında birden tekseriledi: sorawlar arasında erkin júriw hám juwaptı ózgertiw múmkin.'),
+    el('p',{class:'mut'},'Hár ret sanlar jańa. Betti jawıp qoysańız da, juwaplar saqlanadı.'),
+    el('button',{class:'btn main big',onclick:start},'Baslaw →')));
+  function show(){
+    const x=s.qs[s.i],N=s.qs.length,bos=()=>s.ans.filter(a=>a==null||a==='').length;
+    const chips=el('div',{class:'chips'});
+    const draw=()=>{chips.innerHTML='';s.qs.forEach((y,j)=>chips.append(el('button',{class:'chip'+(j===s.i?' cur':'')+(s.ans[j]!=null&&s.ans[j]!==''?' bar':''),onclick:()=>{s.i=j;save();show()}},String(j+1))))};draw();
+    const card=el('div',{class:'card'},el('div',{class:'small mut'},`${s.i+1} / ${N}`),el('div',{class:'q',html:fmt(x.q.q)}));
+    const msg=el('div',{class:'fb'});
+    if(x.q.tur==='tanla'){const b2=el('div',{class:'opts'});
+      x.q.variantlar.forEach((v,j)=>b2.append(el('button',{class:'opt'+(s.ans[s.i]===j?' sel':''),html:`<b>${'ABCDE'[j]})</b>${fmt(v)}`,onclick:e=>{s.ans[s.i]=j;save();b2.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));e.currentTarget.classList.add('sel');draw()}})));
+      card.append(b2)}
+    else{const inp=el('input',{class:'ans',autocomplete:'off',placeholder:'juwap'});inp.value=s.ans[s.i]||'';
+      inp.addEventListener('input',()=>{s.ans[s.i]=inp.value.trim();save();draw()});
+      inp.addEventListener('keydown',e=>{if(e.key==='Enter')next()});
+      card.append(el('div',{class:'row'},inp,x.q.birlik?el('span',{class:'mut',html:x.q.birlik}):null))}
+    const ok=()=>{if(x.q.tur==='tanla')return true;const a=s.ans[s.i];if(!a||!isNaN(parseAns(a)))return true;
+      msg.className='fb show hint';msg.innerHTML='Sandı jazıń: mısalı <b>25</b>, <b>−3</b>, <b>2,5</b>, <b>5/6</b> yamasa <b>2 1/3</b>';return false};
+    function next(){if(!ok())return;if(s.i<N-1){s.i++;save();show()}}
+    const fin=el('button',{class:'btn ok',onclick:()=>{if(!ok())return;const b=bos();
+      if(b&&!fin.dataset.q){fin.dataset.q=1;fin.textContent='Awa, juwmaqlaw';msg.className='fb show hint';msg.textContent=`${b} soraw juwapsız qaldı. Sonda da juwmaqlaysız ba?`;return}
+      s.t1=Date.now();save();s.qs.forEach((y,j)=>{const a=s.ans[j];log(y.mid,'sinaw',sinawDurs(y,a),y.q,y.q.tur==='tanla'&&a!=null?'ABCDE'[a]:a)});natiyje()}},'Juwmaqlaw ✓');
+    card.append(msg,el('div',{class:'row',style:'margin-top:14px'},
+      s.i?el('button',{class:'btn',onclick:()=>{s.i--;save();show()}},'← Artqa'):null,
+      s.i<N-1?el('button',{class:'btn main',onclick:next},'Keyingi →'):null,fin));
+    screen(el('div',{class:'card'},el('b',{},'📝 Aralas sınaw'),chips),card);
+  }
+  function natiyje(){
+    const ok=s.qs.map((x,j)=>sinawDurs(x,s.ans[j])),n=ok.filter(Boolean).length,N=s.qs.length,T={};
+    s.qs.forEach((x,j)=>{const t=T[x.mid]=T[x.mid]||{nom:x.nom,t:0,j:0};t.j++;if(ok[j])t.t++});
+    const weak=Object.entries(T).filter(([,t])=>t.t<t.j).sort((a,b)=>a[1].t/a[1].j-b[1].t/b[1].j);
+    const jz=(x,a)=>a==null||a===''?'—':x.q.tur==='tanla'?x.q.variantlar[a]:String(a);
+    screen(el('div',{class:'card'},el('h1',{},`Nátiyje: ${n} / ${N} (${Math.round(100*n/N)}%)`),
+        el('div',{class:'prog'},el('i',{style:`width:${100*n/N}%`})),
+        el('div',{class:'small mut'},`Waqıt: ${Math.max(1,Math.round((s.t1-s.t0)/60000))} minut`),
+        weak.length?el('div',{},el('h3',{},'Usı temalardı qaytalań:'),el('div',{class:'row'},...weak.map(([id,t])=>el('button',{class:'btn small',onclick:()=>{location.hash='#/m/'+id}},`${t.nom} (${t.t}/${t.j})`)))):el('p',{},'🎉 Barlıǵı durıs!'),
+        el('div',{class:'row',style:'margin-top:14px'},el('button',{class:'btn main',onclick:()=>{location.hash='#/'}},'Bas betke'),el('button',{class:'btn y',onclick:start},'⟳ Jańa sınaw'))),
+      el('div',{class:'card'},el('h2',{},'Sorawlardı kóriw'),...s.qs.map((x,j)=>el('details',{class:'kor'},el('summary',{},`${ok[j]?'✅':'❌'} ${j+1}-soraw · ${x.nom}`),
+        el('div',{class:'q',html:fmt(x.q.q)}),
+        el('p',{html:`Seniń juwabıń: <b>${fmt(x.q.tur==='tanla'?jz(x,s.ans[j]):jz(x,s.ans[j]).replace(/[<>&]/g,''))}</b> · Durıs juwap: <b>${fmt(x.q.tur==='tanla'?x.q.variantlar[x.q.javob]:'$'+kas(x.q.javob)+'$')}</b>`}),
+        el('ol',{class:'sol',html:(x.q.yechim||[]).map(t=>`<li>${fmt(t)}</li>`).join('')})))));
+  }
 }
 
 /* ---- modul ---- */
@@ -481,6 +574,7 @@ function render(){
   const h=location.hash.replace(/^#\/?/,'').split('/');
   if(h[0]==='m')modScreen(h[1],h[2]);
   else if(h[0]==='diag')diagScreen();
+  else if(h[0]==='sinaw')sinawScreen();
   else home();
 }
 window.addEventListener('DOMContentLoaded',()=>{if(window.CHSB_PANEL)return;window.addEventListener('hashchange',render);render();flush()});

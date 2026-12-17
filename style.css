@@ -78,3 +78,10 @@ table.t th{background:var(--yellow-s)}
 table.t td.nm{text-align:left;font-weight:700;white-space:nowrap}
 .c5{background:var(--green-s)} .c3{background:var(--yellow-s)} .c1{background:var(--coral-s)} .c0{background:#fff}
 @media(max-width:560px){html,body{font-size:16px}.opts{grid-template-columns:1fr}}
+
+/* aralas sınaw */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:2px solid var(--line);border-radius:10px;background:#fff;min-width:38px;min-height:38px;font-weight:800;cursor:pointer}
+.chip.bar{background:var(--blue-s)} .chip.cur{background:var(--yellow)}
+.opt.sel{background:var(--yellow-s);outline:4px solid var(--yellow)}
+.kor{border-top:2px solid #e4e4ef;padding:8px 0} .kor summary{cursor:pointer;font-weight:700}
